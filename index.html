@@ -14,7 +14,16 @@
     <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="intro-active">
+
+    <div class="intro-screen" id="introScreen" role="status" aria-label="Loading portfolio">
+        <div class="intro-card">
+            <div class="intro-photo-wrap"><img class="intro-photo" src="affan.jpg" alt="" /></div>
+            <p class="intro-kicker">PORTFOLIO · 2026</p>
+            <p class="intro-name">Affan Hamdan</p>
+            <div class="intro-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
 
     <!-- Navigation -->
     <nav class="nav">
@@ -28,7 +37,6 @@
 
             <ul id="menu">
                 <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="https://github.com/Syrax-Prog" class="nav-link" target="_blank" rel="noreferrer">GitHub</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#live-projects" class="nav-link">Live Projects</a></li>
@@ -68,19 +76,7 @@
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="reveal">
-            <h2>About Me</h2>
-
-            <p class="about-content">
-                As a recent IT graduate, I'm passionate about transforming ideas into functional digital solutions.
-                My journey in technology has equipped me with strong problem-solving skills and a keen eye for detail.
-                I thrive in collaborative environments where I can learn from experienced professionals while
-                contributing my fresh perspective and enthusiasm for modern web technologies.
-            </p>
-        </section>
-
-        <!-- Live Projects Section -->
+<!-- Live Projects Section -->
         <section id="live-projects" class="live-projects reveal">
 
             <h2>Live Projects</h2>
@@ -90,8 +86,10 @@
                 and see how these projects work in a real-world environment.
             </p>
 
+            <div class="live-projects-grid">
+
             <!-- MiraiPath -->
-            <article class="live-project-card">
+            <article class="live-project-card tour-item" data-tour-title="MiraiPath" data-tour-description="Track applications, organize interviews, and keep your job search moving in one place.">
 
                 <div class="live-project-content">
 
@@ -142,9 +140,9 @@
                 </div>
 
             </article>
-<br><br>
-             <!-- OrderFlow -->
-<article class="live-project-card">
+
+            <!-- OrderFlow -->
+<article class="live-project-card tour-item orderflow-featured" data-tour-title="OrderFlow" data-tour-description="Coordinate products, customer orders, and driver deliveries with role-based access.">
     <div class="live-project-content">
         <div class="live-status">LIVE PROJECT</div>
 
@@ -189,6 +187,17 @@
         <div class="live-project-logo">O</div>
     </div>
 </article>
+            </div>
+
+            <div class="live-carousel-controls" aria-label="Live projects carousel controls">
+                <button class="carousel-arrow" id="livePrevious" type="button" aria-label="Previous live project">&#8592;</button>
+                <div class="carousel-dots" role="group" aria-label="Choose a live project">
+                    <button class="carousel-dot" type="button" aria-label="Show MiraiPath" data-live-slide="0"></button>
+                    <button class="carousel-dot is-active" type="button" aria-label="Show OrderFlow" aria-current="true" data-live-slide="1"></button>
+                </div>
+                <span class="carousel-count" id="liveCarouselCount" aria-live="polite">02 / 02</span>
+                <button class="carousel-arrow" id="liveNext" type="button" aria-label="Next live project">&#8594;</button>
+            </div>
 
         </section>
 
@@ -199,7 +208,7 @@
             <div class="projects-grid">
 
                 <!-- Supertots -->
-                <article class="project-card">
+                <article class="project-card tour-item" data-tour-title="Supertots" data-tour-description="A daycare management system for student records, attendance, payments, and analytics.">
                     <img class="project-image" src="supertots.png" alt="Supertots Dashboard" />
 
                     <div class="project-content">
@@ -227,7 +236,7 @@
                 </article>
 
                 <!-- PhoneStore -->
-                <article class="project-card">
+                <article class="project-card tour-item" data-tour-title="PhoneStore" data-tour-description="A mobile phone storefront with a catalog, shopping cart, accounts, and checkout.">
                     <img class="project-image" src="PhoneStore.png" alt="PhoneStore E-commerce" />
 
                     <div class="project-content">
@@ -254,7 +263,7 @@
                 </article>
 
                 <!-- Warehouse Management System -->
-                <article class="project-card">
+                <article class="project-card tour-item" data-tour-title="Warehouse Management System" data-tour-description="Manage inventory, stock levels, users, and warehouse operations from one dashboard.">
                     <img class="project-image" src="Warehouse.png" alt="Warehouse Management System" />
 
                     <div class="project-content">
@@ -292,6 +301,17 @@
                 </article>
 
             </div>
+
+            <div class="project-carousel-controls" aria-label="Other projects carousel controls">
+                <button class="carousel-arrow" id="projectPrevious" type="button" aria-label="Previous project">&#8592;</button>
+                <div class="carousel-dots" role="group" aria-label="Choose a project">
+                    <button class="carousel-dot is-active" type="button" aria-label="Show Supertots" aria-current="true" data-slide="0"></button>
+                    <button class="carousel-dot" type="button" aria-label="Show PhoneStore" data-slide="1"></button>
+                    <button class="carousel-dot" type="button" aria-label="Show Warehouse Management System" data-slide="2"></button>
+                </div>
+                <span class="carousel-count" id="projectCarouselCount" aria-live="polite">01 / 03</span>
+                <button class="carousel-arrow" id="projectNext" type="button" aria-label="Next project">&#8594;</button>
+            </div>
         </section>
 
         <!-- Education Section -->
@@ -300,7 +320,7 @@
 
             <div class="edu-grid">
 
-                <div class="edu-card">
+                <div class="edu-card reveal-item">
                     <div class="edu-header">
                         <span class="edu-icon">📊</span>
 
@@ -317,7 +337,7 @@
                     </p>
                 </div>
 
-                <div class="edu-card">
+                <div class="edu-card reveal-item">
                     <div class="edu-header">
                         <span class="edu-icon">🎓</span>
 
@@ -334,7 +354,7 @@
                     </p>
                 </div>
 
-                <div class="edu-card">
+                <div class="edu-card reveal-item">
                     <div class="edu-header">
                         <span class="edu-icon">💻</span>
 
@@ -360,9 +380,9 @@
 
             <div class="timeline">
 
-                <div class="timeline-entry">
+                <div class="timeline-entry reveal-item">
                     <h3>Junior PHP Developer (CodeIgniter) · MR SAVVY</h3>
-                    <div class="meta">2025 - Now · Selangor</div>
+                    <div class="meta">Oct 2025 - June 2026 · Selangor</div>
 
                     <p>
                         Contributed to web application development using PHP (CodeIgniter), focusing on building
@@ -372,7 +392,7 @@
                     </p>
                 </div>
 
-                <div class="timeline-entry">
+                <div class="timeline-entry reveal-item">
                     <h3>On Job Training · MyDigital - MOF INC TOWER</h3>
                     <div class="meta">2025 — 2025 · Kuala Lumpur</div>
 
@@ -383,7 +403,7 @@
                     </p>
                 </div>
 
-                <div class="timeline-entry">
+                <div class="timeline-entry reveal-item">
                     <h3>Internship · JABATAN PENDIDIKAN NEGERI TUNJONG</h3>
                     <div class="meta">2024 — 2025 · Kelantan</div>
 
@@ -394,7 +414,7 @@
                     </p>
                 </div>
 
-                <div class="timeline-entry">
+                <div class="timeline-entry reveal-item">
                     <h3>Internship · SEKTOR SUMBER DAN TEKNOLOGI PENDIDIKAN</h3>
                     <div class="meta">2021 — 2022 · Kelantan</div>
 
@@ -457,6 +477,11 @@
 
         </div>
     </dialog>
+
+    <aside class="tour-guide" id="tourGuide" aria-live="polite" aria-atomic="true" aria-hidden="true">
+        <img class="tour-guide-photo" src="affan.jpg" alt="" />
+        <div class="tour-guide-copy"><span class="tour-guide-label">A QUICK TOUR</span><strong class="tour-guide-title" id="tourGuideTitle"></strong><p class="tour-guide-description" id="tourGuideDescription"></p></div>
+    </aside>
 
     <!-- Scroll to Top Button -->
     <div class="scroll-top" id="scrollTop"></div>
